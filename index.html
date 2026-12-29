@@ -19,6 +19,7 @@ button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px so
 #tabs{display:flex;gap:5px;padding:12px 14px 0}#tabs button{flex:1;padding:6px 2px;font-size:15px}#tabs .on{background:var(--blue);color:#fff;font-weight:700}#tabs .did::after{content:" ✓"}
 #v{padding:20px 18px}
 .ln{border-bottom:1px solid #dcdfeb;padding:12px 10px 8px;margin:0 -10px;scroll-margin-top:calc(min(100vw,620px)*.5625 + 12px)}.ln.now{background:#e6ebff}.ln p{margin:0 0 4px}.ln .en{font-size:19px;line-height:1.45;font-weight:600}.ln .who{font-size:14px;color:var(--mut)}.ln .who b{color:var(--blue)}.ln mark{background:var(--yel);color:inherit}.ln .row{margin:6px 0 2px}.ln .row button{flex:none;min-height:44px;padding:6px 14px;font-size:15px}.noko .ko{display:none}.grp{background:var(--soft);border-radius:12px;padding:10px 12px;margin:18px 0 0;font-size:16px}.raw{display:flex;gap:10px;width:100%;text-align:left;background:none;border-radius:0;cursor:pointer;margin:0;padding:11px 8px}.raw .t{flex:none;width:40px;color:var(--blue);font-size:14px;padding-top:3px}.raw .en{font-weight:500}#paste{min-height:130px}ol{padding-left:22px;margin:8px 0}
+.pick{display:grid;gap:2px;width:100%;text-align:left;background:var(--soft);border:0!important;border-radius:18px;padding:18px!important;margin-top:12px}
 .card{border-bottom:1px solid #dcdfeb;padding:14px 0}.card b{font-size:20px}.card i{font-style:normal;display:block}
 .big{font-size:26px;line-height:1.35;font-weight:700;margin:6px 0}.hit{color:var(--ok)}.miss{color:var(--bad);text-decoration:underline;text-underline-offset:5px}
 .mic{width:100%;min-height:72px;background:var(--ink);color:#fff;font-weight:700;font-size:19px}.mic.rec{background:var(--bad)}
@@ -32,8 +33,61 @@ summary{cursor:pointer;min-height:44px;padding:9px 0;color:var(--mut)}
 <section id="v"></section>
 </main>
 <script>{
-// 하루치 수업. 날이 늘면 이 객체만 추가한다.
-const D={id:'d1',yt:'WDrjuHt-MtI',a:19,b:322,ca:163,cb:205,
+// 수업 목록. 수업이 늘면 여기에 추가한다.
+// 셜록: 원작(1891)과 LibriVox 낭독 모두 퍼블릭 도메인이라 원문을 그대로 싣는다.
+const LS=[{"id": "s1", "yt": "02u70iL2Wpc", "a": 252, "b": 567, "ca": 346, "cb": 396, "kind": "셜록 홈즈", "last": "추리", "verb": true, "title": "빨간 머리 연맹 1화", "teaser": "머리만 빨가면 돈을 준다는 광고", "sum": "왓슨이 홈즈를 찾아갔더니 빨간 머리 손님이 와 있어. 홈즈는 처음 본 손님의 과거를 줄줄이 맞히고, 손님은 수상한 신문 광고를 꺼내.", "note": "영상은 표지 그림이고 낭독 소리로 들어. 1891년 소설이라 옛말에는 설명을 달았어.", "coreT": "50초만 세 번", "core": "홈즈가 손님의 정체를 맞히고, 손님이 깜짝 놀라는 장면이야.", "lines": [[253, "왓슨", "The portly client puffed out his chest with an appearance of some little pride and pulled a dirty and wrinkled newspaper from the inside pocket of his greatcoat.", "뚱뚱한 의뢰인은 조금 자랑스러운 듯 가슴을 내밀더니, 외투 안주머니에서 더럽고 구겨진 신문을 꺼냈다."],
+[264, "왓슨", "As he glanced down the advertisement column, with his head thrust forward and the paper flattened out upon his knee, I took a good look at the man", "그가 고개를 쑥 내밀고 신문을 무릎에 펴 놓은 채 광고란을 훑는 동안, 나는 그 남자를 찬찬히 살펴보며"],
+[274, "왓슨", "and endeavoured, after the fashion of my companion, to read the indications which might be presented by his dress or appearance.", "내 친구가 하듯이 옷차림이나 겉모습에서 드러날 만한 단서를 읽어 보려고 애썼다."],
+[283, "왓슨", "I did not gain very much, however, by my inspection.", "하지만 살펴봐도 얻은 건 별로 없었다."],
+[286, "왓슨", "Our visitor bore every mark of being an average commonplace British tradesman, obese, pompous, and slow.", "손님은 어디로 보나 흔한 영국 장사꾼이었다. 뚱뚱하고, 거들먹거리고, 굼떴다."],
+[296, "왓슨", "He wore rather baggy grey shepherd's check trousers, a not over-clean black frock-coat, unbuttoned in the front,", "헐렁한 회색 체크무늬 바지에, 그다지 깨끗하지 않은 검은 프록코트를 앞을 풀어 헤친 채 입고 있었고,"],
+[306, "왓슨", "and a drab waistcoat with a heavy brassy Albert chain, and a square pierced bit of metal dangling down as an ornament.", "칙칙한 조끼에는 묵직한 놋쇠 시곗줄이 달려 있었는데, 구멍 뚫린 네모난 쇳조각이 장식으로 매달려 있었다."],
+[315, "왓슨", "A frayed top-hat and a faded brown overcoat with a wrinkled velvet collar lay upon a chair beside him.", "옆 의자에는 해진 실크해트와, 벨벳 깃이 구겨진 빛바랜 갈색 외투가 놓여 있었다."],
+[322, "왓슨", "Altogether, look as I would, there was nothing remarkable about the man save his blazing red head, and the expression of extreme chagrin and discontent upon his features.", "아무리 봐도 그 남자에게 특별한 점은 없었다. 불타는 듯한 빨간 머리와, 몹시 분하고 못마땅해하는 표정만 빼고는.", "save = except (옛말투). chagrin = 분함"],
+[336, "왓슨", "Sherlock Holmes' quick eye took in my occupation, and he shook his head with a smile as he noticed my questioning glances.", "눈치 빠른 셜록 홈즈는 내가 뭘 하는지 단번에 알아챘고, 궁금해하는 내 눈길을 보더니 웃으며 고개를 저었다."],
+[346, "홈즈", "\"Beyond the obvious facts that he has at some time done manual labour, that he takes snuff,", "\"한때 육체노동을 했고, 코담배를 피우고,", "snuff = 코로 들이마시는 담뱃가루"],
+[353, "홈즈", "that he is a Freemason, that he has been in China, and that he has done a considerable amount of writing lately, I can deduce nothing else.\"", "프리메이슨이고, 중국에 가 본 적이 있고, 최근에 글씨를 꽤 많이 썼다. 이런 뻔한 사실 말고는 아무것도 추리할 수가 없군.\"", "Freemason = 비밀 친목 단체 회원"],
+[363, "왓슨", "Mr. Jabez Wilson started up in his chair, with his forefinger upon the paper, but his eyes upon my companion.", "제이비즈 윌슨 씨는 집게손가락을 신문에 둔 채 의자에서 벌떡 몸을 일으켰고, 눈은 내 친구를 향해 있었다."],
+[372, "윌슨", "\"How, in the name of good-fortune, did you know all that, Mr. Holmes?\" he asked.", "\"아니 대체 그걸 다 어떻게 아셨습니까, 홈즈 씨?\" 그가 물었다.", "요즘 말로는 How on earth did you know all that?"],
+[377, "윌슨", "\"How did you know, for example, that I did manual labour. It's as true as gospel, for I began as a ship's carpenter.\"", "\"예를 들어 제가 육체노동을 한 건 어떻게 아셨죠? 틀림없는 사실입니다. 배 만드는 목수로 시작했거든요.\"", "as true as gospel = 틀림없는 사실인"],
+[386, "홈즈", "\"Your hands, my dear sir. Your right hand is quite a size larger than your left.", "\"손을 보면 알지요. 오른손이 왼손보다 한 치수는 큽니다."],
+[391, "홈즈", "You have worked with it, and the muscles are more developed.\"", "그 손으로 일해서 근육이 더 발달한 겁니다.\""],
+[396, "윌슨", "\"Well, the snuff, then, and the Freemasonry?\"", "\"그럼 코담배랑 프리메이슨은요?\""],
+[399, "홈즈", "\"I won't insult your intelligence by telling you how I read that, especially as, rather against the strict rules of your order, you use an arc-and-compass breastpin.\"", "\"그걸 설명하면 당신을 무시하는 셈이지요. 더구나 단체의 엄격한 규칙을 어기고 컴퍼스 모양 핀을 가슴에 달고 계시니까요.\""],
+[411, "윌슨", "\"Ah, of course, I forgot that. But the writing?\"", "\"아, 맞다. 그걸 잊었네요. 그럼 글씨 쓴 건요?\""],
+[416, "홈즈", "\"What else can be indicated by that right cuff so very shiny for five inches, and the left one with the smooth patch near the elbow where you rest it upon the desk?\"", "\"오른쪽 소매가 5인치나 반들반들하고, 책상에 대는 왼쪽 팔꿈치 부분이 매끈하게 닳았으니 달리 무슨 뜻이겠습니까?\""],
+[428, "윌슨", "\"Well, but China?\"", "\"그럼 중국은요?\""],
+[430, "홈즈", "\"The fish that you have tattooed immediately above your right wrist could only have been done in China.", "\"오른쪽 손목 바로 위에 새긴 물고기 문신은 중국에서만 할 수 있는 겁니다."],
+[440, "홈즈", "I have made a small study of tattoo marks and have even contributed to the literature of the subject.", "저는 문신을 조금 연구했고, 그 분야에 글까지 보탠 적이 있지요.", "literature = 여기서는 문학이 아니라 그 분야의 문헌"],
+[447, "홈즈", "That trick of staining the fishes' scales of a delicate pink is quite peculiar to China.", "물고기 비늘을 은은한 분홍색으로 물들이는 기술은 중국에만 있는 겁니다."],
+[454, "홈즈", "When, in addition, I see a Chinese coin hanging from your watch-chain, the matter becomes even more simple.\"", "게다가 시곗줄에 중국 동전까지 매달려 있으니 더 간단해지지요.\""],
+[462, "윌슨", "Mr. Jabez Wilson laughed heavily. \"Well, I never!\" said he.", "제이비즈 윌슨 씨가 껄껄 웃었다. \"허, 이것 참!\"", "Well, I never! = 놀랐을 때 하는 옛 감탄사"],
+[467, "윌슨", "\"I thought at first that you had done something clever, but I see that there was nothing in it, after all.\"", "\"처음엔 대단한 재주를 부리신 줄 알았는데, 알고 보니 별거 아니었네요.\""],
+[475, "홈즈", "\"I begin to think, Watson,\" said Holmes, \"that I make a mistake in explaining.", "\"왓슨, 설명하는 게 실수라는 생각이 들기 시작하는군.\" 홈즈가 말했다."],
+[482, "홈즈", "'Omne ignotum pro magnifico,' you know, and my poor little reputation, such as it is, will suffer shipwreck if I am so candid.", "\"'모르는 것은 다 대단해 보인다'는 말도 있잖아. 이렇게 솔직하게 굴면 보잘것없는 내 명성이 난파하고 말 거야.", "라틴어 인용. candid = 솔직한"],
+[492, "홈즈", "Can you not find the advertisement, Mr. Wilson?\"", "광고는 못 찾으시겠습니까, 윌슨 씨?\""],
+[495, "윌슨", "\"Yes, I have got it now,\" he answered with his thick red finger planted halfway down the column.", "\"네, 찾았습니다.\" 그가 굵고 붉은 손가락으로 광고란 중간을 짚으며 대답했다."],
+[502, "윌슨", "\"Here it is. This is what began it all. You just read it for yourself, sir.\"", "\"여기 있습니다. 이게 모든 일의 시작이었어요. 직접 읽어 보시죠.\""],
+[508, "왓슨", "I took the paper from him and read as follows:", "나는 신문을 받아 들고 이렇게 읽었다."],
+[511, "광고", "\"To the Red-headed League: On account of the bequest of the late Ezekiah Hopkins, of Lebanon, Pennsylvania, U.S.A.,", "\"빨간 머리 연맹에 알림. 미국 펜실베이니아주 레바논의 고 에제키아 홉킨스 씨가 남긴 유산에 따라,", "bequest = 유산. the late = 고인이 된"],
+[521, "광고", "there is now another vacancy open which entitles a member of the League to a salary of £4 a week for purely nominal services.", "이름뿐인 일을 하고 주 4파운드를 받을 수 있는 회원 자리가 하나 더 났음."],
+[532, "광고", "All red-headed men who are sound in body and mind and above the age of twenty-one years, are eligible.", "몸과 마음이 건강하고 21세가 넘은 빨간 머리 남자는 모두 자격이 있음."],
+[538, "광고", "Apply in person on Monday, at eleven o'clock, to Duncan Ross, at the offices of the League, 7 Pope's Court, Fleet Street.\"", "월요일 11시에 플리트가 포프스 코트 7번지 연맹 사무실로 와서 덩컨 로스에게 직접 지원할 것.\""],
+[548, "왓슨", "\"What on earth does this mean?\" I ejaculated after I had twice read over the extraordinary announcement.", "\"이게 대체 무슨 소리야?\" 이 이상한 광고를 두 번이나 읽고 나서 내가 외쳤다.", "ejaculate는 옛말로 '외치다'. 지금은 성적인 뜻이라 쓰지 말고 exclaim을 써"],
+[557, "왓슨", "Holmes chuckled and wriggled in his chair, as was his habit when in high spirits.", "홈즈는 기분이 좋을 때 늘 그러듯 킥킥 웃으며 의자에서 몸을 들썩였다."],
+[562, "홈즈", "\"It is a little off the beaten track, isn't it?\" said he.", "\"좀 별나긴 하지, 안 그래?\" 그가 말했다."]], "hl": ["took in", "contributed to", "peculiar to", "On account of", "entitles", "Apply in person", "off the beaten track", "Beyond the obvious"], "words": [["take in", "한눈에 파악하다, 이해하다", "It took me a minute to take in the news.", "그 소식을 이해하는 데 잠깐 걸렸어.", "take in"],
+["beyond the obvious", "뻔한 것 이상으로", "Good analysts look beyond the obvious.", "좋은 분석가는 뻔한 것 너머를 봐.", "beyond the obvious"],
+["contribute to", "~에 기여하다, 보태다", "Everyone contributed to the report.", "모두가 그 보고서에 기여했어.", "contributed to"],
+["peculiar to", "~에만 있는, ~ 특유의", "This problem is peculiar to our old system.", "이 문제는 우리 옛 시스템에만 있어.", "peculiar to"],
+["on account of", "~ 때문에 (격식)", "The game was delayed on account of the rain.", "비 때문에 경기가 미뤄졌어.", "on account of"],
+["entitle A to B", "A에게 B를 받을 자격을 주다", "This ticket entitles you to a free drink.", "이 표가 있으면 음료를 무료로 받을 수 있어.", "entitles you to"],
+["apply in person", "직접 가서 지원하다", "You have to apply in person at the office.", "사무실에 직접 가서 신청해야 해.", "apply in person"],
+["off the beaten track", "흔하지 않은, 외진", "We found a cafe off the beaten track.", "우리는 외진 곳에서 카페를 찾았어.", "off the beaten track"]], "say": [["How on earth did you know that?", "대체 그걸 어떻게 알았어?"],
+["There was nothing remarkable about him.", "그 사람한테 특별한 점은 없었어."],
+["I won't insult your intelligence by explaining it.", "그걸 설명하면 널 무시하는 거지."],
+["I thought you had done something clever.", "난 네가 대단한 걸 한 줄 알았어."],
+["It's a little off the beaten track, isn't it?", "좀 별나긴 하지, 안 그래?"]], "rebut": {"h": "네가 홈즈라면?", "claim": "Why would anyone pay a man just for having red hair?", "ko": "머리가 빨갛다는 이유만으로 왜 돈을 줄까?", "lab": "질문 듣기", "p": "아래 틀로 30초 추리해. 오늘 표현을 2개 넣어야 통과야. 정답은 이야기 뒤쪽에서 나와.", "frame": ["The advertisement is off the beaten track, so I don't trust it.", "We need to look beyond the obvious.", "Maybe they want him to ___ .", "I think so because ___ ."], "ex": "The advertisement is off the beaten track, so I don't trust it. We need to look beyond the obvious. Maybe they want him to leave his shop every day. I think so because the job is too easy and the salary is too high.", "keys": ["take in", "took in", "beyond the obvious", "contribute to", "contributed to", "peculiar to", "on account of", "entitles", "apply in person", "off the beaten track"]}},
+{id:'d1',kind:'딘 위더스 토론',last:'반박',teaser:'양쪽 다 그래? 그럼 어느 쪽이 더 그런데?',coreT:'42초만 세 번',yt:'WDrjuHt-MtI',a:19,b:322,ca:163,cb:205,
 title:'어느 쪽이 더 합리적인가?',
 sum:'상대는 "진보 쪽 사람들은 너무 쉽게 폭발한다"고 해. 딘은 "그럼 어느 쪽이 더 심한지 따져보자"며, 각자 뽑은 정치인으로 비교하자고 받아쳐.',
 note:'딘 위더스는 진보 쪽 토론자야. 주장이 맞는지보다 어떻게 받아치는지를 봐.',
@@ -71,7 +125,8 @@ words:[
 ['to a higher degree','더 높은 정도로','Our team relies on it to a higher degree.','우리 팀은 그것에 더 많이 의존해.','to a higher degree'],
 ['crash out','감정이 폭발해 막 나가다 (속어)','Don\'t crash out over one bad comment.','나쁜 댓글 하나에 폭발하지 마.','crash out']],
 say:[['You\'re taking that out of context.','그건 맥락을 벗어난 해석이야.'],['That applies to both sides.','그건 양쪽 다 해당돼.'],['Then which side does it apply to more?','그럼 어느 쪽에 더 해당되는데?'],['I see your point, but that\'s a bit of a stretch.','무슨 말인지 알겠는데, 그건 좀 억지야.'],['People elect leaders who share their values.','사람들은 자기 가치관과 비슷한 지도자를 뽑아.']],
-rebut:{claim:'People who work from home are just lazy.',ko:'재택근무하는 사람들은 그냥 게으른 거야.',frame:['I see your point, but that\'s a bit of a stretch.','Some people are lazy, but that applies to ___ too.','If you look at ___, ___.','So you can\'t say that ___.'],ex:'I see your point, but that\'s a bit of a stretch. Some people are lazy, but that applies to office workers too. If you look at the results, my team finishes more work at home. So you can\'t say that remote workers are lazy.',keys:['a bit of a stretch','applies to','apply to','out of context','goes against','go against','in accordance with','predisposed to','to a higher degree']}};
+rebut:{h:'네 차례야',lab:'상대 말 듣기',p:'아래 틀로 30초 반박해. 오늘 표현을 2개 넣어야 통과야.',claim:'People who work from home are just lazy.',ko:'재택근무하는 사람들은 그냥 게으른 거야.',frame:['I see your point, but that\'s a bit of a stretch.','Some people are lazy, but that applies to ___ too.','If you look at ___, ___.','So you can\'t say that ___.'],ex:'I see your point, but that\'s a bit of a stretch. Some people are lazy, but that applies to office workers too. If you look at the results, my team finishes more work at home. So you can\'t say that remote workers are lazy.',keys:['a bit of a stretch','applies to','apply to','out of context','goes against','go against','in accordance with','predisposed to','to a higher degree']}}];
+let D=LS[0];
 const T=['영상','핵심','표현','말하기','반박'];
 const $=i=>document.getElementById(i),V=$('v');
 const el=(t,c,x,f)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(f)e.onclick=f;return e};
@@ -79,9 +134,9 @@ const put=(...n)=>V.replaceChildren(...n.filter(Boolean));
 const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let S={days:{},steps:{},cards:{}};try{S={...S,...JSON.parse(localStorage.getItem('debate-en')||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem('debate-en',JSON.stringify(S))}catch{}};
-const steps=()=>S.steps[day()]||(S.steps[day()]=[]);
+const steps=()=>S.steps[day()+D.id]||(S.steps[day()+D.id]=[]);
 const streak=()=>{let n=0,i=S.days[day()]?0:1;while(S.days[day(-i)]){n++;i++}return n};
-const top=()=>{$('st').textContent=streak()?streak()+'일 연속':'오늘 시작';$('tabs').replaceChildren(...T.map((t,i)=>{const b=el('button',(i===cur?'on ':'')+(steps().includes(i)?'did':''),t,()=>go(i));if(i===cur)b.setAttribute('aria-current','step');return b}))};
+const top=()=>{$('st').textContent=streak()?streak()+'일 연속':'오늘 시작';$('tabs').replaceChildren(...T.map((t,i)=>{const b=el('button',(i===cur?'on ':'')+(steps().includes(i)?'did':''),i===4?D.last:t,()=>go(i));if(i===cur)b.setAttribute('aria-current','step');return b}))};
 let cur=-1;
 function mark(i){if(!steps().includes(i))steps().push(i);
  if(i===2)D.words.forEach((w,k)=>{const id=D.id+k;if(!S.cards[id])S.cards[id]={n:0,due:day(1)}});
@@ -94,17 +149,17 @@ window.onYouTubeIframeAPIReady=()=>{ready=true;if(cur>=0&&cur<2)mkP()};
 const msg=()=>{const e=$('ve');if(e)e.textContent=vErr};
 function mkP(on=cc,at){cc=on;if(!ready)return;const[a,b]=cur===1?[D.ca,D.cb]:[D.a,D.b];const play=!!P;try{P?.destroy()}catch{}
  $('vid').replaceChildren(Object.assign(document.createElement('div'),{id:'pl'}));
- P=new YT.Player('pl',{videoId:D.yt,playerVars:{start:at??a,playsinline:1,rel:0,hl:'ko',cc_lang_pref:'en',...(cc?{cc_load_policy:1}:{}),origin:location.origin},events:{onReady:e=>{e.target.getIframe().title='딘 위더스 토론 영상';if(play&&at!=null)e.target.playVideo()},onError:e=>{vErr='이 영상을 재생할 수 없어 (오류 '+e.data+'). 이 숫자를 알려줘.';msg()}}});
+ P=new YT.Player('pl',{videoId:D.yt,playerVars:{start:at??a,playsinline:1,rel:0,hl:'ko',cc_lang_pref:'en',...(cc?{cc_load_policy:1}:{}),origin:location.origin},events:{onReady:e=>{e.target.getIframe().title=D.kind+' '+D.title;if(play&&at!=null)e.target.playVideo()},onError:e=>{vErr='이 영상을 재생할 수 없어 (오류 '+e.data+'). 이 숫자를 알려줘.';msg()}}});
  clearInterval(loop);loop=setInterval(()=>{const t=P?.getCurrentTime?.();track(t);if(t>=b){if(cur===1)P.seekTo(a);else{P.pauseVideo();P.seekTo(a);P.pauseVideo()}}},300)}
 // 재생 위치에 맞는 문장을 표시하고 따라간다
 function track(t){if(t==null)return;const E=[...document.querySelectorAll('.ln')];if(!E.length||P.getPlayerState?.()!==1)return;let k=-1;E.forEach((e,i)=>{if(t>=+e.dataset.t-.3)k=i});if(k===nowI)return;nowI=k;E.forEach((e,i)=>e.classList.toggle('now',i===k));if(follow&&k>=0)E[k].scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 let koOn=true,easy=false;
 // 원문 자막은 저장소에 넣지 않는다. 사용자가 유튜브에서 복사해 붙이면 이 브라우저에만 저장된다.
-const KEY='debate-en-tx-'+D.id;let RAW=[];try{RAW=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{}
+let KEY,RAW=[];const pickL=l=>{D=l;KEY='debate-en-tx-'+D.id;RAW=[];easy=false;if(!D.verb)try{RAW=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{}try{P?.destroy()}catch{}P=null};pickL(LS[0]);
 function parse(x){const o=[];let c=null;x.replace(/\r/g,'').split('\n').forEach(l=>{l=l.trim();if(!l)return;const m=l.match(/^(?:(\d+):)?(\d{1,2}):(\d{2})(?!\d)\s*/);if(m){c={t:(+m[1]||0)*3600+ +m[2]*60+ +m[3],x:''};o.push(c);l=l.slice(m[0].length)}else if(!c)return;
   l=l.replace(/^(?:\d+\s*시간\s*)?(?:\d+\s*분\s*)?(?:\d+\s*초)\s*|^(?:\d+\s*분)(?=\s|$)\s*|^(?:\d+ hours?,? ?)?(?:\d+ minutes?,? ?)?\d+ seconds?\s*|^\d+ minutes?$/,'');if(/^(챕터|Chapter) \d+/.test(l))return;if(l)c.x+=(c.x?' ':'')+l});
  return o.filter(e=>e.x).map(e=>[e.t,e.x])}
-const marked=(e,en)=>en.split(new RegExp('('+D.hl.join('|')+')','i')).forEach((x,i)=>x&&e.append(i%2?el('mark','',x):x));
+const marked=(e,en)=>en.split(new RegExp('('+D.hl.join('|')+')')).forEach((x,i)=>x&&e.append(i%2?el('mark','',x):x));
 function rawLines(w,a,b){const G=D.lines.filter(([t])=>t>=a&&t<b);let g=0;RAW.filter(([t])=>t>=a-1&&t<b).forEach(([t,x])=>{while(g<G.length&&G[g][0]<=t+1){const h=el('p','grp ko');h.append(el('b','',G[g][1]+': '),G[g][3]);w.append(h);g++}
   const d=el('button','ln raw','',()=>seek(t));d.dataset.t=t;const e=el('span','en');e.lang='en';marked(e,x);d.append(el('span','t',(t/60|0)+':'+String(t%60).padStart(2,'0')),e);w.append(d)})}
 function pasteBox(){const d=el('details'),ta=el('textarea'),m=el('p','m'),o=el('ol');d.open=!RAW.length;ta.id='paste';ta.setAttribute('aria-label','유튜브 스크립트 붙여넣기');m.setAttribute('role','status');
@@ -112,7 +167,7 @@ function pasteBox(){const d=el('details'),ta=el('textarea'),m=el('p','m'),o=el('
  ['PC에서 영상 아래 설명의 "더보기"를 누르기','맨 아래 "스크립트 표시" 누르기','나온 글을 처음부터 끝까지 끌어서 복사하기','아래 칸에 붙여넣고 저장하기'].forEach(x=>o.append(el('li','',x)));
  const lb=RAW.length?'원문 대본 다시 넣기':'말한 그대로 대본 넣기 (처음 한 번, 1분)';
  d.append(el('summary','',lb),a,o,ta,el('button','go','저장',()=>{const p=parse(ta.value),n=p.filter(([t])=>t>=D.a&&t<D.b).length;if(n<10){m.textContent='시간이 붙은 문장을 '+n+'개만 찾았어. 0:19 같은 시간까지 같이 복사해 줘.';return}RAW=p;easy=false;try{localStorage.setItem(KEY,JSON.stringify(p))}catch{}go(0)}),m,el('p','m','붙여넣은 글은 이 브라우저에만 저장돼. 폰에서 보려면 폰에서도 한 번 붙여넣어야 해.'));return d}
-function script(a,b){const w=el('div',koOn?'':'noko');nowI=-1;if(RAW.length&&!easy)rawLines(w,a,b);else D.lines.filter(([t])=>t>=a&&t<b).forEach(([t,who,en,ko])=>{const d=el('div','ln');d.dataset.t=t;const h=el('p','who');h.append(el('b','',who),' '+(t/60|0)+':'+String(t%60).padStart(2,'0'));const e=el('p','en');e.lang='en';marked(e,en);const r=el('div','row');r.append(el('button','','이 장면 보기',()=>seek(t)),el('button','','문장만 듣기',()=>speak(en,.9)));d.append(h,e,el('p','ko',ko),r);w.append(d)});
+function script(a,b){const w=el('div',koOn?'':'noko');nowI=-1;if(RAW.length&&!easy)rawLines(w,a,b);else D.lines.filter(([t])=>t>=a&&t<b).forEach(([t,who,en,ko,nt])=>{const d=el('div','ln');d.dataset.t=t;const h=el('p','who');h.append(el('b','',who),' '+(t/60|0)+':'+String(t%60).padStart(2,'0'));const e=el('p','en');e.lang='en';marked(e,en);const r=el('div','row');r.append(el('button','',D.verb?'여기부터 듣기':'이 장면 보기',()=>seek(t)),el('button','','천천히 듣기',()=>speak(en,.75)));d.append(h,e,el('p','ko',ko));if(nt)d.append(el('p','m',nt));d.append(r);w.append(d)});
  const c=el('div','row'),k=el('button','',koOn?'해석 가리기':'해석 보기',()=>{koOn=!koOn;w.className=koOn?'':'noko';k.textContent=koOn?'해석 가리기':'해석 보기'}),f=el('button','',follow?'자동 따라가기 켜짐':'자동 따라가기 꺼짐',()=>{follow=!follow;f.textContent='자동 따라가기 '+(follow?'켜짐':'꺼짐')});c.append(k,f);if(RAW.length)c.append(el('button','',easy?'원문으로 보기':'쉬운 문장으로 보기',()=>{easy=!easy;[watch,core][cur]()}));return[c,w]}
 const seek=t=>{try{P.seekTo(t,true);P.playVideo()}catch{}};const hush=()=>{try{P?.pauseVideo?.()}catch{}try{speechSynthesis.cancel()}catch{}};
 
@@ -141,31 +196,28 @@ function mic(done,long){const w=el('div'),b=el('button','mic','눌러서 말하�
 const color=(p,r)=>p.replaceChildren(...r.words.flatMap(([w,ok])=>[el('span',ok?'hit':'miss',w),' ']));
 
 // ---- 화면
-function home(){cur=-1;stopAll();$('vid').hidden=$('tabs').hidden=true;top();const due=Object.keys(S.cards).filter(k=>S.cards[k].due<=day());
- put(el('h2','',D.title),el('p','',D.sum),el('p','m',D.note),
-  due.length?el('button','go y','먼저 복습 '+due.length+'개',()=>review(due)):null,
-  el('button','go',S.days[day()]?'다시 하기':'시작하기 (약 15분)',()=>go(0)),
-  el('button','go y','오늘은 힘들어: 표현과 말하기만',()=>go(2)),
-  el('p','m','표현과 말하기까지 하면 오늘 기록이 이어져.'))}
+function home(){cur=-1;stopAll();clearInterval(loop);$('vid').hidden=$('tabs').hidden=true;top();const due=Object.keys(S.cards).filter(k=>S.cards[k].due<=day()&&LS.some(l=>k.startsWith(l.id)));
+ put(due.length?el('button','go y','먼저 복습 '+due.length+'개',()=>review(due)):null,el('h2','','오늘은 뭘 들을까?'),...LS.map(l=>{const b=el('button','card pick','',()=>{pickL(l);intro()});b.append(el('span','m',l.kind),el('b','',l.title),el('span','',l.teaser));return b}))}
+function intro(){cur=-1;$('tabs').hidden=true;window.scrollTo(0,0);put(el('h2','',D.title),el('p','',D.sum),el('p','m',D.note),el('button','go','시작하기 (약 15분)',()=>go(0)),el('button','go y','오늘은 힘들어: 표현과 말하기만',()=>go(2)),el('p','m','표현과 말하기까지 하면 오늘 기록이 이어져.'),el('button','','다른 걸로 고르기',home))}
 function stopAll(){hush();if(R){try{R.abort()}catch{}R=null}}
 function go(i){const was=cur;stopAll();cur=i;$('tabs').hidden=false;$('vid').hidden=i>1;top();window.scrollTo(0,0);if(i<2&&(!P||was!==i)){vErr='';mkP(false)}if(i>1){clearInterval(loop);hush()}[watch,core,words,sayAll,rebut][i]()}
 const err=()=>{const e=el('p','miss',vErr);e.id='ve';return e};
-function watch(){put(el('h2','','읽으면서 듣기'),el('p','',D.sum),err(),pasteBox(),el('p','m',RAW.length&&!easy?'말한 그대로의 대본이야. 문장을 누르면 그 순간부터 재생돼. 자동 자막이라 틀린 글자가 조금 있어. 회색 칸은 그 부분의 뜻.':'지금은 쉽게 다시 쓴 문장이라 들리는 말과 달라. 위에서 원문을 넣으면 말한 그대로 나와.'),...script(0,1e9),el('button','go','다 봤어, 핵심 구간으로',()=>{mark(0);go(1)}))}
-function core(){const sc=el('div');sc.append(...script(D.ca,D.cb));sc.hidden=true;const r=el('div','row'),bs=['1. 자막 없이','2. 대본 보며','3. 다시 없이'].map((t,i)=>el('button',i?'':'y',t,()=>{bs.forEach((b,k)=>b.className=k===i?'y':'');mkP(i===1,D.ca);sc.hidden=i!==1}));r.append(...bs);
+function watch(){put(el('h2','','읽으면서 듣기'),el('p','',D.sum),err(),D.verb?null:pasteBox(),el('p','m',D.verb?'원문 그대로야. 지금 읽는 문장이 파랗게 표시돼. 노란색은 오늘 외울 표현.':RAW.length&&!easy?'말한 그대로의 대본이야. 문장을 누르면 그 순간부터 재생돼. 자동 자막이라 틀린 글자가 조금 있어. 회색 칸은 그 부분의 뜻.':'지금은 쉽게 다시 쓴 문장이라 들리는 말과 달라. 위에서 원문을 넣으면 말한 그대로 나와.'),...script(0,1e9),el('button','go','다 봤어, 핵심 구간으로',()=>{mark(0);go(1)}))}
+function core(){const sc=el('div');sc.append(...script(D.ca,D.cb));sc.hidden=true;const r=el('div','row'),bs=['1. 자막 없이','2. 대본 보며','3. 다시 없이'].map((t,i)=>el('button',i?'':'y',t,()=>{bs.forEach((b,k)=>b.className=k===i?'y':'');mkP(i===1&&!D.verb,D.ca);sc.hidden=i!==1}));r.append(...bs);
  const sp=el('div','row');sp.append(...[.75,1].map(x=>el('button','',x===1?'원래 속도':'느리게',()=>{try{P.setPlaybackRate(x)}catch{}})));
- put(el('h2','','42초만 세 번'),el('p','',D.core),err(),r,sp,sc,el('p','m','2번에서는 대본과 유튜브 영어 자막이 같이 나와. 실제로 한 말은 자막으로 확인해. 안 나오면 영상 안의 CC 버튼을 눌러.'),el('button','go','다음: 표현 8개',()=>{mark(1);go(2)}))}
+ put(el('h2','',D.coreT),el('p','',D.core),err(),r,sp,sc,D.verb?null:el('p','m','2번에서는 대본과 유튜브 영어 자막이 같이 나와. 안 나오면 영상 안의 CC 버튼을 눌러.'),el('button','go','다음: 표현 8개',()=>{mark(1);go(2)}))}
 function words(){put(el('h2','','덩어리로 외우기'),el('p','m','누르면 예문을 읽어 줘. 두 번씩 소리 내서 따라 해.'),...D.words.map(([e,k,x,y])=>{const c=el('div','card'),b=el('button','','예문 듣기',()=>speak(x));c.append(el('b','',e),el('i','',k),el('p','',x),el('p','m',y),b);return c}),el('button','go','뜻만 보고 말해 보기',()=>drill(D.words.map((_,i)=>i),()=>{mark(2);go(3)})))}
 // 뜻만 보고 예문을 말로 꺼내기. 핵심 표현이 들리면 통과.
-function drill(list,end,onEach){let n=0;const step=()=>{stopAll();if(n>=list.length)return end();const w=D.words[list[n]];let tries=0;const h=el('p','big'),f=el('p','m'),nx=el('button','go','다음',()=>{n++;step()});nx.hidden=true;f.setAttribute('role','status');
+function drill(list,end,onEach){let n=0;const step=()=>{stopAll();if(n>=list.length)return end();const w=typeof list[n]==='string'?LS.find(l=>list[n].startsWith(l.id)).words[+list[n].slice(2)]:D.words[list[n]];let tries=0;const h=el('p','big'),f=el('p','m'),nx=el('button','go','다음',()=>{n++;step()});nx.hidden=true;f.setAttribute('role','status');
   const hint=el('button','','힌트',()=>{hint.hidden=true;f.textContent=w[0]});
   put(el('p','m',`${n+1} / ${list.length}`),el('p','',w[1]),el('h2','',w[3]),h,mic(t=>{tries++;const r=match(w[2],t),ok=match(w[4],t).score===1;h.replaceChildren(w[2]);color(h,r);f.textContent=ok?'핵심 표현을 정확히 꺼냈어.':`"${w[4]}" 부분이 안 들렸어. 빨간 단어를 다시 말해 봐.`;if(ok||tries>2){if(nx.hidden)onEach?.(list[n],ok);nx.hidden=false;if(!ok)f.textContent+=' 세 번 했으니 넘어가도 돼.'}}),f,hint,nx)};step()}
-function sayAll(){let n=0;const step=()=>{stopAll();if(n>=D.say.length){mark(3);return go(4)}const[t,k]=D.say[n];let tries=0;const p=el('p','big',t),f=el('p','m'),nx=el('button','go',n<D.say.length-1?'다음 문장':'다음: 내 반박',()=>{n++;step()});nx.hidden=true;f.setAttribute('role','status');const r=el('div','row');r.append(el('button','','느리게 듣기',()=>speak(t,.7)),el('button','y','듣기',()=>speak(t)));
+function sayAll(){let n=0;const step=()=>{stopAll();if(n>=D.say.length){mark(3);return go(4)}const[t,k]=D.say[n];let tries=0;const p=el('p','big',t),f=el('p','m'),nx=el('button','go',n<D.say.length-1?'다음 문장':'다음: '+D.last,()=>{n++;step()});nx.hidden=true;f.setAttribute('role','status');const r=el('div','row');r.append(el('button','','느리게 듣기',()=>speak(t,.7)),el('button','y','듣기',()=>speak(t)));
   put(el('p','m',`${n+1} / ${D.say.length}`),p,el('p','',k),r,mic(s=>{tries++;const q=match(t,s);color(p,q);const ok=q.score>=.85;f.textContent=ok?(q.score===1?'전부 알아들었어.':'통과. 빨간 단어만 한 번 더 신경 써.'):'빨간 단어가 다르게 들렸어. 느리게 듣고 다시.';if(ok||tries>2){nx.hidden=false;if(!ok)f.textContent+=' 세 번 했으니 넘어가도 돼.'}}),f,nx,el('p','m','기계가 단어를 알아듣는지 확인하는 거라, 억양이나 세밀한 발음 점수는 아니야.'))};step()}
 function rebut(){const Q=D.rebut,b=el('div','box'),o=el('div'),nx=el('button','go','오늘 끝',()=>{mark(4);done()});b.append(...Q.frame.map(x=>el('p','',x)));const d=el('details');d.append(el('summary','','막히면 예시 답 보기'),el('p','',Q.ex),el('button','','듣기',()=>speak(Q.ex)));
- const c=el('div','row');c.append(el('button','y','상대 말 듣기',()=>speak(Q.claim)));o.setAttribute('role','status');nx.hidden=true;
- put(el('h2','','네 차례야'),el('p','big',Q.claim),el('p','m',Q.ko),c,el('p','','아래 틀로 30초 반박해. 오늘 표현을 2개 넣어야 통과야.'),b,mic(t=>{const N=' '+norm(t).join(' ')+' ',used=Q.keys.filter(k=>N.includes(' '+norm(k).join(' ')+' ')),wc=t.split(/\s+/).length,ok=used.length>1&&wc>=20;
-  o.replaceChildren(el('p','',t),el('p',ok?'hit':'miss',`오늘 표현 ${used.length}개${used.length?' ('+used.join(', ')+')':''}, 단어 ${wc}개. `+(ok?'통과!':'표현 2개, 단어 20개를 넘겨 보자.')),el('button','','이 답 복사해서 교정받기',async e=>{try{await navigator.clipboard.writeText('내 반박을 어휘 오류와 구조 오류로 나눠서 교정해 줘.\n상대 말: '+Q.claim+'\n내 말: '+t);e.target.textContent='복사됐어. Claude에 붙여넣어 줘'}catch{e.target.textContent='복사가 막혔어. 위 문장을 길게 눌러 복사해 줘'}}));nx.hidden=false},true),o,d,nx)}
-function done(){stopAll();$('tabs').hidden=true;put(el('h2','',S.days[day()]?'오늘 끝. '+streak()+'일 연속':'반박까지 했어'),el('p','',S.days[day()]?'내일은 오늘 표현 8개를 한국어만 보고 말로 꺼내는 복습부터 나와.':'표현과 말하기도 하면 오늘 기록이 이어져.'),el('button','go','처음으로',home))}
-function review(ids){cur=-1;$('tabs').hidden=true;drill(ids.map(k=>+k.slice(D.id.length)),home,(i,ok)=>{const c=S.cards[D.id+i];c.n=ok?c.n+1:0;c.due=day(ok?[3,7,14,30][Math.min(c.n-1,3)]:1);save()})}
+ const c=el('div','row');c.append(el('button','y',Q.lab,()=>speak(Q.claim)));o.setAttribute('role','status');nx.hidden=true;
+ put(el('h2','',Q.h),el('p','big',Q.claim),el('p','m',Q.ko),c,el('p','',Q.p),b,mic(t=>{const N=' '+norm(t).join(' ')+' ',used=Q.keys.filter(k=>N.includes(' '+norm(k).join(' ')+' ')),wc=t.split(/\s+/).length,ok=used.length>1&&wc>=20;
+  o.replaceChildren(el('p','',t),el('p',ok?'hit':'miss',`오늘 표현 ${used.length}개${used.length?' ('+used.join(', ')+')':''}, 단어 ${wc}개. `+(ok?'통과!':'표현 2개, 단어 20개를 넘겨 보자.')),el('button','','이 답 복사해서 교정받기',async e=>{try{await navigator.clipboard.writeText('내 말을 어휘 오류와 구조 오류로 나눠서 교정해 줘.\n주제: '+Q.claim+'\n내 말: '+t);e.target.textContent='복사됐어. Claude에 붙여넣어 줘'}catch{e.target.textContent='복사가 막혔어. 위 문장을 길게 눌러 복사해 줘'}}));nx.hidden=false},true),o,d,nx)}
+function done(){stopAll();$('tabs').hidden=true;put(el('h2','',S.days[day()]?'오늘 끝. '+streak()+'일 연속':'마지막까지 했어'),el('p','',S.days[day()]?'내일은 오늘 표현 8개를 한국어만 보고 말로 꺼내는 복습부터 나와.':'표현과 말하기도 하면 오늘 기록이 이어져.'),el('button','go','처음으로',home))}
+function review(ids){cur=-1;$('tabs').hidden=true;drill(ids,home,(k,ok)=>{const c=S.cards[k];c.n=ok?c.n+1:0;c.due=day(ok?[3,7,14,30][Math.min(c.n-1,3)]:1);save()})}
 home();
 }</script></body></html>
