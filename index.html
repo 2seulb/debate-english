@@ -18,7 +18,7 @@ button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px so
 #vid{position:sticky;top:0;z-index:2;background:var(--ink);aspect-ratio:16/9}#vid iframe,#vid>div{width:100%;height:100%;display:block;border:0}
 #tabs{display:flex;gap:5px;padding:12px 14px 0}#tabs button{flex:1;padding:6px 2px;font-size:15px}#tabs .on{background:var(--blue);color:#fff;font-weight:700}#tabs .did::after{content:" ✓"}
 #v{padding:20px 18px}
-.beat{display:flex;gap:12px;width:100%;text-align:left;background:none;border-radius:0;border-bottom:1px solid #dcdfeb;padding:12px 0}.beat b{color:var(--blue);width:44px;flex:none}
+.ln{border-bottom:1px solid #dcdfeb;padding:12px 10px 8px;margin:0 -10px;scroll-margin-top:calc(min(100vw,620px)*.5625 + 12px)}.ln.now{background:#e6ebff}.ln p{margin:0 0 4px}.ln .en{font-size:19px;line-height:1.45;font-weight:600}.ln .who{font-size:14px;color:var(--mut)}.ln .who b{color:var(--blue)}.ln mark{background:var(--yel);color:inherit}.ln .row{margin:6px 0 2px}.ln .row button{flex:none;min-height:44px;padding:6px 14px;font-size:15px}.noko .ko{display:none}
 .card{border-bottom:1px solid #dcdfeb;padding:14px 0}.card b{font-size:20px}.card i{font-style:normal;display:block}
 .big{font-size:26px;line-height:1.35;font-weight:700;margin:6px 0}.hit{color:var(--ok)}.miss{color:var(--bad);text-decoration:underline;text-underline-offset:5px}
 .mic{width:100%;min-height:72px;background:var(--ink);color:#fff;font-weight:700;font-size:19px}.mic.rec{background:var(--bad)}
@@ -37,7 +37,29 @@ const D={id:'d1',yt:'WDrjuHt-MtI',a:19,b:322,ca:163,cb:205,
 title:'어느 쪽이 더 합리적인가?',
 sum:'상대는 "진보 쪽 사람들은 너무 쉽게 폭발한다"고 해. 딘은 "그럼 어느 쪽이 더 심한지 따져보자"며, 각자 뽑은 정치인으로 비교하자고 받아쳐.',
 note:'딘 위더스는 진보 쪽 토론자야. 주장이 맞는지보다 어떻게 받아치는지를 봐.',
-beats:[[19,'상대: 보수를 지지하는 이유는 상대편 사람들의 태도'],[80,'딘: 표현의 자유를 놓고 상대 진영이 모순이라고 지적'],[125,'상대: 맥락을 벗어난 얘기, 양쪽 다 그래'],[163,'딘: 양쪽 다 그렇다면 어느 쪽이 더한지 따져야지 (핵심)'],[210,'딘: 뽑은 정치인을 비교해 보자'],[242,'상대: 난 정치인 말고 사람들 얘기였어'],[264,'딘: 정치인을 뽑은 게 그 사람들이야'],[314,'상대: 그건 좀 억지야']],
+// 영상 흐름에 맞춰 쉽게 다시 쓴 문장 (실제 자막 원문 아님)
+lines:[[19, "딘", "Tell us, Thomas. What makes you a conservative?", "토머스, 왜 보수인지 말해 줘."],
+[25, "상대", "Honestly, it's not about policy. It's the way many liberals behave that puts me off.", "솔직히 정책 때문이 아니야. 많은 진보 쪽 사람들의 태도가 거부감이 들어."],
+[41, "상대", "You two are fun to watch, but you lose your temper with anyone who disagrees.", "너희 둘은 보기엔 재밌는데, 의견이 다른 사람에겐 화부터 내."],
+[49, "상대", "People get called racist or narcissistic before anyone looks at the facts.", "사실을 따져보기도 전에 인종차별주의자나 나르시시스트라고 불려."],
+[65, "상대", "It's the same with my mom. If I go against her on politics, she crashes out.", "우리 엄마도 똑같아. 정치 얘기에서 엄마 말에 반대하면 폭발해."],
+[72, "상대", "Then I see protesters yelling and blowing whistles at strangers. Why would that win me over?", "게다가 시위대는 모르는 사람한테 소리치고 호루라기를 불어. 그걸 보고 내가 왜 마음이 가겠어?"],
+[80, "딘", "Sorry, but this is exactly the double standard I have in mind.", "미안한데, 내가 말하는 이중 잣대가 바로 이거야."],
+[88, "딘", "Your side gives extremists a stage and defends their slurs as free speech.", "너희 쪽은 극단주의자에게 무대를 주고, 그들의 비하 발언을 표현의 자유라고 감싸."],
+[103, "딘", "Yet when a liberal blows a whistle, in accordance with the same right, we're called snowflakes.", "그런데 진보 쪽 사람이 같은 권리에 따라 호루라기를 불면, 우리는 예민한 사람 취급을 받아."],
+[125, "상대", "I think you're taking that out of context. I haven't even said that.", "그건 맥락을 벗어난 얘기 같아. 난 그런 말 한 적도 없어."],
+[146, "상대", "The problem applies to both sides. I don't support neo-Nazi rallies either.", "그 문제는 양쪽 다 해당돼. 나도 네오나치 집회는 지지하지 않아."],
+[163, "딘", "Fine, say it applies to both sides. Then we need to ask which side it applies to more.", "좋아, 양쪽 다 해당된다고 치자. 그럼 어느 쪽에 더 해당되는지 물어야지."],
+[187, "딘", "If conservatives do it more often, that's a reason for you to switch sides.", "보수 쪽이 더 자주 그런다면, 그건 네가 편을 바꿀 이유가 돼."],
+[210, "딘", "So compare the politicians each side puts in office.", "그러니까 양쪽이 뽑아 앉힌 정치인을 비교해 봐."],
+[219, "딘", "Ours stay calmer. Trump lashes out at anyone who criticizes him.", "우리 쪽이 더 차분해. 트럼프는 자길 비판하면 누구에게든 퍼부어."],
+[234, "딘", "Can you name one elected politician on the left who is worse than him?", "진보 쪽 선출직 중에 그보다 심한 사람을 한 명이라도 댈 수 있어?"],
+[242, "상대", "Now you've changed the subject. I was talking about ordinary people, not politicians.", "지금 주제를 바꿨잖아. 난 정치인이 아니라 보통 사람들 얘기를 하고 있었어."],
+[250, "딘", "And who votes those politicians in? Ordinary people.", "그럼 그 정치인은 누가 뽑는데? 보통 사람들이야."],
+[270, "딘", "If your side really valued reason, it wouldn't choose leaders who are predisposed to crash out.", "너희 쪽이 정말 이성을 중시한다면, 쉽게 폭발하는 지도자를 뽑지 않았겠지."],
+[288, "딘", "We pick level-headed people because we value that to a higher degree.", "우리가 침착한 사람을 뽑는 건, 그걸 더 중요하게 여기기 때문이야."],
+[314, "상대", "I see your point, but that's still a bit of a stretch.", "무슨 말인지는 알겠는데, 그래도 그건 좀 억지야."]],
+hl:['out of context','applies to','go against','in accordance with','predisposed to','a bit of a stretch','to a higher degree','crash out','crashes out'],
 core:'"양쪽 다 그래"로 넘어가려는 상대를 "그럼 어느 쪽이 더 그런데?"로 붙잡는 장면이야.',
 words:[
 ['take ~ out of context','맥락을 무시하고 해석하다','Please don\'t take my words out of context.','제 말을 맥락에서 떼어내지 마세요.','out of context'],
@@ -66,14 +88,19 @@ function mark(i){if(!steps().includes(i))steps().push(i);
  if(steps().includes(2)&&steps().includes(3))S.days[day()]=1;save();top()}
 
 // ---- 유튜브
-let P=null,ready=false,loop=null,cc=false,vErr='';
+let follow=true,nowI=-1,P=null,ready=false,loop=null,cc=false,vErr='';
 window.onYouTubeIframeAPIReady=()=>{ready=true;if(cur>=0&&cur<2)mkP()};
 {const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{vErr='영상을 불러오지 못했어. 인터넷 연결이나 광고 차단을 확인해 줘.';msg()};document.head.append(s)}
 const msg=()=>{const e=$('ve');if(e)e.textContent=vErr};
 function mkP(on=cc,at){cc=on;if(!ready)return;const[a,b]=cur===1?[D.ca,D.cb]:[D.a,D.b];const play=!!P;try{P?.destroy()}catch{}
  $('vid').replaceChildren(Object.assign(document.createElement('div'),{id:'pl'}));
  P=new YT.Player('pl',{videoId:D.yt,playerVars:{start:at??a,playsinline:1,rel:0,hl:'ko',cc_lang_pref:'en',...(cc?{cc_load_policy:1}:{}),origin:location.origin},events:{onReady:e=>{e.target.getIframe().title='딘 위더스 토론 영상';if(play&&at!=null)e.target.playVideo()},onError:e=>{vErr='이 영상을 재생할 수 없어 (오류 '+e.data+'). 이 숫자를 알려줘.';msg()}}});
- clearInterval(loop);loop=setInterval(()=>{const t=P?.getCurrentTime?.();if(t>=b){if(cur===1)P.seekTo(a);else{P.pauseVideo();P.seekTo(a);P.pauseVideo()}}},300)}
+ clearInterval(loop);loop=setInterval(()=>{const t=P?.getCurrentTime?.();track(t);if(t>=b){if(cur===1)P.seekTo(a);else{P.pauseVideo();P.seekTo(a);P.pauseVideo()}}},300)}
+// 재생 위치에 맞는 문장을 표시하고 따라간다
+function track(t){if(t==null)return;const E=[...document.querySelectorAll('.ln')];if(!E.length||P.getPlayerState?.()!==1)return;let k=-1;E.forEach((e,i)=>{if(t>=+e.dataset.t-.3)k=i});if(k===nowI)return;nowI=k;E.forEach((e,i)=>e.classList.toggle('now',i===k));if(follow&&k>=0)E[k].scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+let koOn=true;
+function script(a,b){const w=el('div',koOn?'':'noko');nowI=-1;D.lines.filter(([t])=>t>=a&&t<b).forEach(([t,who,en,ko])=>{const d=el('div','ln');d.dataset.t=t;const h=el('p','who');h.append(el('b','',who),' '+(t/60|0)+':'+String(t%60).padStart(2,'0'));const e=el('p','en');e.lang='en';en.split(new RegExp('('+D.hl.join('|')+')')).forEach((x,i)=>x&&e.append(i%2?el('mark','',x):x));const r=el('div','row');r.append(el('button','','이 장면 보기',()=>seek(t)),el('button','','문장만 듣기',()=>speak(en,.9)));d.append(h,e,el('p','ko',ko),r);w.append(d)});
+ const c=el('div','row'),k=el('button','',koOn?'해석 가리기':'해석 보기',()=>{koOn=!koOn;w.className=koOn?'':'noko';k.textContent=koOn?'해석 가리기':'해석 보기'}),f=el('button','',follow?'자동 따라가기 켜짐':'자동 따라가기 꺼짐',()=>{follow=!follow;f.textContent='자동 따라가기 '+(follow?'켜짐':'꺼짐')});c.append(k,f);return[c,w]}
 const seek=t=>{try{P.seekTo(t,true);P.playVideo()}catch{}};const hush=()=>{try{P?.pauseVideo?.()}catch{}try{speechSynthesis.cancel()}catch{}};
 
 // ---- 소리와 음성 인식
@@ -110,10 +137,10 @@ function home(){cur=-1;stopAll();$('vid').hidden=$('tabs').hidden=true;top();con
 function stopAll(){hush();if(R){try{R.abort()}catch{}R=null}}
 function go(i){const was=cur;stopAll();cur=i;$('tabs').hidden=false;$('vid').hidden=i>1;top();window.scrollTo(0,0);if(i<2&&(!P||was!==i)){vErr='';mkP(false)}if(i>1){clearInterval(loop);hush()}[watch,core,words,sayAll,rebut][i]()}
 const err=()=>{const e=el('p','miss',vErr);e.id='ve';return e};
-function watch(){put(el('h2','','흐름부터 잡기'),el('p','',D.sum),err(),el('p','m','누르면 그 장면으로 가.'),...D.beats.map(([t,x])=>{const b=el('button','beat','',()=>seek(t));b.append(el('b','',(t/60|0)+':'+String(t%60).padStart(2,'0')),el('span','',x));return b}),el('button','go','다 봤어, 핵심 구간으로',()=>{mark(0);go(1)}))}
-function core(){const r=el('div','row'),bs=['1. 자막 없이','2. 영어 자막','3. 다시 없이'].map((t,i)=>el('button',i?'':'y',t,()=>{bs.forEach((b,k)=>b.className=k===i?'y':'');mkP(i===1,D.ca)}));r.append(...bs);
+function watch(){put(el('h2','','읽으면서 듣기'),el('p','',D.sum),err(),el('p','m','대본은 영상 내용을 읽기 쉽게 다시 쓴 문장이야. 실제로 하는 말과 단어가 달라. 노란색은 오늘 외울 표현.'),...script(0,1e9),el('button','go','다 봤어, 핵심 구간으로',()=>{mark(0);go(1)}))}
+function core(){const sc=el('div');sc.append(...script(D.ca,D.cb));sc.hidden=true;const r=el('div','row'),bs=['1. 자막 없이','2. 대본 보며','3. 다시 없이'].map((t,i)=>el('button',i?'':'y',t,()=>{bs.forEach((b,k)=>b.className=k===i?'y':'');mkP(i===1,D.ca);sc.hidden=i!==1}));r.append(...bs);
  const sp=el('div','row');sp.append(...[.75,1].map(x=>el('button','',x===1?'원래 속도':'느리게',()=>{try{P.setPlaybackRate(x)}catch{}})));
- put(el('h2','','42초만 세 번'),el('p','',D.core),err(),r,sp,el('p','m','자막이 바뀌지 않으면 영상 안의 CC 버튼을 눌러. 자동 자막이라 틀린 글자가 있을 수 있어.'),el('button','go','다음: 표현 8개',()=>{mark(1);go(2)}))}
+ put(el('h2','','42초만 세 번'),el('p','',D.core),err(),r,sp,sc,el('p','m','2번에서는 대본과 유튜브 영어 자막이 같이 나와. 실제로 한 말은 자막으로 확인해. 안 나오면 영상 안의 CC 버튼을 눌러.'),el('button','go','다음: 표현 8개',()=>{mark(1);go(2)}))}
 function words(){put(el('h2','','덩어리로 외우기'),el('p','m','누르면 예문을 읽어 줘. 두 번씩 소리 내서 따라 해.'),...D.words.map(([e,k,x,y])=>{const c=el('div','card'),b=el('button','','예문 듣기',()=>speak(x));c.append(el('b','',e),el('i','',k),el('p','',x),el('p','m',y),b);return c}),el('button','go','뜻만 보고 말해 보기',()=>drill(D.words.map((_,i)=>i),()=>{mark(2);go(3)})))}
 // 뜻만 보고 예문을 말로 꺼내기. 핵심 표현이 들리면 통과.
 function drill(list,end,onEach){let n=0;const step=()=>{stopAll();if(n>=list.length)return end();const w=D.words[list[n]];let tries=0;const h=el('p','big'),f=el('p','m'),nx=el('button','go','다음',()=>{n++;step()});nx.hidden=true;f.setAttribute('role','status');
